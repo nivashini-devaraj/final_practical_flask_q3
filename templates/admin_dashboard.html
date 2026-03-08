@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Admin Approval Panel</h2>
+
+{% if applications %}
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Applied On</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.id }}</td>
+            <td>{{ app.full_name }}</td>
+            <td>{{ app.course }}</td>
+            <td>{{ app.email }}</td>
+            <td>{{ app.phone }}</td>
+            <td>
+                {% if app.status == "Pending" %}
+                    <span class="status-pending">{{ app.status }}</span>
+                {% elif app.status == "Approved" %}
+                    <span class="status-approved">{{ app.status }}</span>
+                {% else %}
+                    <span class="status-rejected">{{ app.status }}</span>
+                {% endif %}
+            </td>
+            <td>{{ app.applied_on.strftime('%d-%m-%Y %H:%M') }}</td>
+            <td class="actions">
+                <a class="btn btn-warning" href="{{ url_for('application_detail', app_id=app.id) }}">View</a>
+                <a class="btn btn-success" href="{{ url_for('update_status', app_id=app.id, new_status='Approved') }}">Approve</a>
+                <a class="btn btn-danger" href="{{ url_for('update_status', app_id=app.id, new_status='Rejected') }}">Reject</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No applications found.</p>
+{% endif %}
+{% endblock %}

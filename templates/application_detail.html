@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Application Details</h2>
+
+<p><strong>ID:</strong> {{ application.id }}</p>
+<p><strong>Full Name:</strong> {{ application.full_name }}</p>
+<p><strong>Email:</strong> {{ application.email }}</p>
+<p><strong>Phone:</strong> {{ application.phone }}</p>
+<p><strong>Date of Birth:</strong> {{ application.dob }}</p>
+<p><strong>Gender:</strong> {{ application.gender }}</p>
+<p><strong>Address:</strong> {{ application.address }}</p>
+<p><strong>Course:</strong> {{ application.course }}</p>
+<p><strong>Qualification:</strong> {{ application.qualification }}</p>
+<p><strong>Status:</strong> {{ application.status }}</p>
+<p><strong>Applied On:</strong> {{ application.applied_on.strftime('%d-%m-%Y %H:%M') }}</p>
+
+<br>
+<a class="btn btn-success" href="{{ url_for('update_status', app_id=application.id, new_status='Approved') }}">Approve</a>
+<a class="btn btn-danger" href="{{ url_for('update_status', app_id=application.id, new_status='Rejected') }}">Reject</a>
+<a class="btn" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+{% endblock %}

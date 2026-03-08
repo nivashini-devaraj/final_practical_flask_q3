@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Welcome to Our University</h2>
+
+<p>
+We are pleased to welcome you to our Student Admission Portal.
+Through this portal, students can apply for admission to various
+courses offered by our university.
+</p>
+
+<p>
+Please click the <strong>Student Registration</strong> option in the
+navigation bar to fill out the admission form.
+</p>
+
+<div style="margin-top:20px;">
+    <a class="btn" href="{{ url_for('register') }}">Register Now</a>
+</div>
+
+{% endblock %}
